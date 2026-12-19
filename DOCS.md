@@ -1,0 +1,45 @@
+# rsg-banking documentation
+
+> **For FiveM for GTA V Enhanced only.**
+
+## Overview
+A simple bank. Players walk to a teller spot, open the bank screen and move money between their `cash` and `bank` accounts (rsg-core money accounts). The server owns the money; the client only shows the screen.
+
+## Requirements
+rsg-core (money accounts, locale and callback helpers) and oxmysql (transaction history).
+
+## How it works
+1. **Spots.** Each entry in `Config.Banks` is a teller spot with a map blip. Within `MarkerDistance` a dollar marker is drawn; within `InteractDistance` a help prompt shows and `OpenKey` (E) opens the screen. Not available in a vehicle or when dead.
+2. **Open.** The `open` callback checks that the player is alive and within `InteractDistance + 2` metres of a bank (measured from the server-side position), then returns the balances and the last `HistoryRows` transactions.
+3. **Deposit / withdraw.** The `deposit` (cash to bank) and `withdraw` (bank to cash) callbacks accept whole amounts between `MinAmount` and `MaxAmount`, check the source account can pay, take the money out and put it into the other account. If the second step fails the first is reversed, so money is never lost. One transaction per `Cooldown` ms per player.
+4. **History.** Each transaction is stored in `rsg_banking_transactions` (citizen id, kind, amount, balances after, time). Rows older than `HistoryKeepDays` are deleted when the resource starts.
+
+## Database
+`rsg_banking_transactions` is created automatically on start. Manual import: `sql/rsg-banking.sql`.
+
+## Configuration
+`shared/config.lua`:
+| Option | Purpose |
+|---|---|
+| `MinAmount`, `MaxAmount` | Smallest and largest amount per transaction |
+| `Cooldown` | Milliseconds between transactions per player |
+| `InteractDistance`, `MarkerDistance` | Metres at which the prompt and the marker show |
+| `OpenKey`, `Marker` | Control that opens the bank (38 = E); marker type, size and colour |
+| `Command` | Optional command that opens the screen (still needs the player at a bank) |
+| `HistoryRows`, `HistoryKeepDays` | Transactions shown; days they are kept |
+| `Blip` | Blip sprite, colour and scale |
+| `Banks` | Teller spots: `name`, `coords`, `blip` |
+
+The teller coordinates are approximate positions in front of each bank counter. Stand at the counter and read your coordinates to fine tune them.
+
+## Language
+Set `setr rsg_locale "xx"` (en, de, el, es, fr, ja, nl, pl, pt-br, ro). Texts are in `locales/`.
+
+## Security
+- Amounts are validated on the server (whole number, within limits) and the player's position is checked for every request.
+- Callbacks are rate limited by rsg-core's callback helper and by `Cooldown`.
+- The NUI only sends an amount; it never sends account names or balances.
+
+## Support
+- https://buymeacoffee.com/rexshack
+- https://rexshack.tebex.store
