@@ -7,6 +7,8 @@ Config.Cooldown = 1500 -- ms between transactions per player
 
 Config.InteractDistance = 1.8 -- metres from a teller spot at which the prompt shows
 Config.MarkerDistance = 8.0 -- metres from a teller spot at which the marker is drawn
+Config.UseTarget = true -- use rsg-target (hold the target key and click) instead of the marker and E. Falls back to the marker when rsg-target is not running.
+Config.TargetRadius = 1.5
 Config.OpenKey = 38 -- control used to open the bank (38 = E)
 Config.Marker = { type = 29, size = 0.6, r = 34, g = 197, b = 94, a = 160 } -- type 29 is the dollar sign
 Config.Command = false -- set to a name (for example 'bank') for a debug command; it still needs the player to stand at a bank

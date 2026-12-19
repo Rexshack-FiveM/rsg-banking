@@ -25,5 +25,6 @@
   "err_cash": "You do not have that much cash",
   "err_bank": "You do not have that much in the bank",
   "err_wait": "Please wait a moment",
-  "err_generic": "Something went wrong, try again"
+  "err_generic": "Something went wrong, try again",
+  "target_open": "Open bank"
 }

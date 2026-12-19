@@ -25,5 +25,6 @@
   "err_cash": "Nie masz tyle gotówki",
   "err_bank": "Nie masz tyle na koncie",
   "err_wait": "Poczekaj chwilę",
-  "err_generic": "Coś poszło nie tak, spróbuj ponownie"
+  "err_generic": "Coś poszło nie tak, spróbuj ponownie",
+  "target_open": "Otwórz bank"
 }

@@ -25,5 +25,6 @@
   "err_cash": "Você não tem tanto dinheiro em mãos",
   "err_bank": "Você não tem tanto no banco",
   "err_wait": "Aguarde um momento",
-  "err_generic": "Algo deu errado, tente novamente"
+  "err_generic": "Algo deu errado, tente novamente",
+  "target_open": "Abrir banco"
 }

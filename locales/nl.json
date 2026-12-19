@@ -25,5 +25,6 @@
   "err_cash": "Je hebt niet zoveel contant geld",
   "err_bank": "Je hebt niet zoveel op de bank",
   "err_wait": "Wacht even",
-  "err_generic": "Er ging iets mis, probeer het opnieuw"
+  "err_generic": "Er ging iets mis, probeer het opnieuw",
+  "target_open": "Bank openen"
 }

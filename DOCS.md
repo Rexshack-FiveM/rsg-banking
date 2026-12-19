@@ -32,6 +32,9 @@ rsg-core (money accounts, locale and callback helpers) and oxmysql (transaction 
 
 The teller coordinates are approximate positions in front of each bank counter. Stand at the counter and read your coordinates to fine tune them.
 
+## Target
+`Config.UseTarget` (default true) and `Config.TargetRadius`. When rsg-target is started, each teller spot becomes a sphere zone with an "Open bank" option (re-registered if rsg-target restarts) and the marker and E prompt are not drawn. The server still checks the player is at a bank (`InteractDistance`), so the target is only a convenience. `/bank` style commands are unchanged.
+
 ## Language
 Set `setr rsg_locale "xx"` (en, de, el, es, fr, ja, nl, pl, pt-br, ro). Texts are in `locales/`.
 

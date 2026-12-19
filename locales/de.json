@@ -25,5 +25,6 @@
   "err_cash": "Du hast nicht so viel Bargeld",
   "err_bank": "Du hast nicht so viel auf dem Konto",
   "err_wait": "Bitte einen Moment warten",
-  "err_generic": "Etwas ist schiefgelaufen, versuche es erneut"
+  "err_generic": "Etwas ist schiefgelaufen, versuche es erneut",
+  "target_open": "Bank öffnen"
 }

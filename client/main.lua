@@ -52,12 +52,34 @@ RegisterNUICallback('deposit', function(data, cb) transact('deposit', data, cb) 
 RegisterNUICallback('withdraw', function(data, cb) transact('withdraw', data, cb) end)
 
 ---------------------------------------------------------------- teller spots
+local zones = {}
+local function useTarget() return Config.UseTarget and GetResourceState('rsg-target') == 'started' end
+
+local function registerTargets()
+    if not useTarget() then return end
+    for _, id in ipairs(zones) do exports['rsg-target']:removeZone(id) end
+    zones = {}
+    for i, bank in ipairs(Config.Banks) do
+        zones[#zones + 1] = exports['rsg-target']:addSphereZone({
+            coords = bank.coords, radius = Config.TargetRadius, name = 'rsg-banking:' .. i,
+            options = { { name = 'bank_open', label = L('target_open'), icon = 'fa-solid fa-dollar-sign', distance = Config.InteractDistance + 1.0, onSelect = function() open() end } },
+        })
+    end
+end
+
+AddEventHandler('onClientResourceStart', function(res) if res == 'rsg-target' then registerTargets() end end)
+CreateThread(function()
+    local t = 0
+    while GetResourceState('rsg-target') ~= 'started' and t < 100 do Wait(100) t = t + 1 end
+    registerTargets()
+end)
+
 CreateThread(function()
     addBlips()
     local marker = Config.Marker
     while true do
         local wait = 1000
-        if not isOpen then
+        if not isOpen and not useTarget() then
             local ped = PlayerPedId()
             if not IsEntityDead(ped) and not IsPedInAnyVehicle(ped, false) then
                 local pos = GetEntityCoords(ped)

@@ -25,5 +25,6 @@
   "err_cash": "Vous n'avez pas autant d'espèces",
   "err_bank": "Vous n'avez pas autant en banque",
   "err_wait": "Veuillez patienter un instant",
-  "err_generic": "Une erreur s'est produite, réessayez"
+  "err_generic": "Une erreur s'est produite, réessayez",
+  "target_open": "Ouvrir la banque"
 }

@@ -22,6 +22,9 @@ See DOCS.md for details.
 Uses the shared webhook system of rsg-core, channel `banking`. Set `set rsg_webhook_banking "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Every deposit and withdrawal (amount, cash and bank after). `Config.LogMin` sets the smallest amount logged and `Config.LogAlert` the amount that gets the alert level.
 
+## Target
+With rsg-target running, hold the target key (Left Alt), aim at a teller spot and click "Open bank". Without it, or with `Config.UseTarget = false`, the marker and E are used.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
