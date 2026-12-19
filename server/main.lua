@@ -66,7 +66,9 @@ local function move(src, kind, amount)
         return fail('err_generic')
     end
 
-    local cash, bank = balances(d)
+    -- GetPlayerData returns a copy across resources, so read the balances again after the move.
+    local fresh = core:GetPlayerData(src) or d
+    local cash, bank = balances(fresh)
     MySQL.insert('INSERT INTO rsg_banking_transactions (citizenid, kind, amount, cash_after, bank_after, created) VALUES (?, ?, ?, ?, ?, ?)',
         { d.citizenid, kind, amount, cash, bank, os.time() })
     return { ok = true, cash = cash, bank = bank, history = history(d.citizenid) }
