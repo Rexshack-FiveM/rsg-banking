@@ -27,3 +27,7 @@ Config.Banks = {
     { name = 'Pacific Standard',     coords = vector3(247.0, 222.0, 106.29),  blip = true },
     { name = 'Blaine County Savings', coords = vector3(-113.2, 6469.97, 31.63), blip = true },
 }
+
+-- Discord log (rsg-core webhook channel "banking").
+Config.LogMin = 0 -- only log transactions of at least this much (0 logs everything)
+Config.LogAlert = 100000 -- transactions of this much or more get the alert level

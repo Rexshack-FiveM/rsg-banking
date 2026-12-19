@@ -18,6 +18,10 @@ Language: `setr rsg_locale "en"` (en, de, el, es, fr, ja, nl, pl, pt-br, ro).
 
 See DOCS.md for details.
 
+## Discord log
+Uses the shared webhook system of rsg-core, channel `banking`. Set `set rsg_webhook_banking "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
+Every deposit and withdrawal (amount, cash and bank after). `Config.LogMin` sets the smallest amount logged and `Config.LogAlert` the amount that gets the alert level.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

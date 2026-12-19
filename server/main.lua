@@ -71,6 +71,10 @@ local function move(src, kind, amount)
     local cash, bank = balances(fresh)
     MySQL.insert('INSERT INTO rsg_banking_transactions (citizenid, kind, amount, cash_after, bank_after, created) VALUES (?, ?, ?, ?, ?, ?)',
         { d.citizenid, kind, amount, cash, bank, os.time() })
+    if amount >= Config.LogMin then
+        core:Log('banking', kind, { src = src, title = kind == 'deposit' and 'Bank deposit' or 'Bank withdrawal', level = amount >= Config.LogAlert and 'alert' or 'success', fields = {
+            { name = 'Amount', value = '$' .. amount }, { name = 'Cash after', value = '$' .. cash }, { name = 'Bank after', value = '$' .. bank } } })
+    end
     return { ok = true, cash = cash, bank = bank, history = history(d.citizenid) }
 end
 
