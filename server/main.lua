@@ -59,12 +59,15 @@ local function move(src, kind, amount)
 
     local from, to = 'cash', 'bank'
     if kind == 'withdraw' then from, to = 'bank', 'cash' end
-    if (d.money[from] or 0) < amount then return fail(from == 'cash' and 'err_cash' or 'err_bank') end
-    if not core:RemoveMoney(src, from, amount) then return fail('err_generic') end
-    if not core:AddMoney(src, to, amount) then
-        core:AddMoney(src, from, amount) -- put it back: nothing may be lost
+    -- Withdrawals may carry a fee (Economy fee 'withdraw', free by default). It is taken from the bank on top of the amount.
+    local fee = kind == 'withdraw' and Economy.Fee('withdraw', amount) or 0
+    if (d.money[from] or 0) < amount + fee then return fail(from == 'cash' and 'err_cash' or 'err_bank') end
+    if not core:RemoveMoney(src, from, amount, 'transfer:bank_' .. kind) then return fail('err_generic') end
+    if not core:AddMoney(src, to, amount, 'transfer:bank_' .. kind) then
+        core:AddMoney(src, from, amount, 'refund:bank') -- put it back: nothing may be lost
         return fail('err_generic')
     end
+    if fee > 0 and core:RemoveMoney(src, 'bank', fee, 'fee:withdraw') then Economy.Deposit(fee, 'withdraw fee') else fee = 0 end
 
     -- GetPlayerData returns a copy across resources, so read the balances again after the move.
     local fresh = core:GetPlayerData(src) or d
@@ -73,7 +76,7 @@ local function move(src, kind, amount)
         { d.citizenid, kind, amount, cash, bank, os.time() })
     if amount >= Config.LogMin then
         core:Log('banking', kind, { src = src, title = kind == 'deposit' and 'Bank deposit' or 'Bank withdrawal', level = amount >= Config.LogAlert and 'alert' or 'success', fields = {
-            { name = 'Amount', value = '$' .. amount }, { name = 'Cash after', value = '$' .. cash }, { name = 'Bank after', value = '$' .. bank } } })
+            { name = 'Amount', value = '$' .. amount }, { name = 'Fee', value = '$' .. fee }, { name = 'Cash after', value = '$' .. cash }, { name = 'Bank after', value = '$' .. bank } } })
     end
     return { ok = true, cash = cash, bank = bank, history = history(d.citizenid) }
 end
