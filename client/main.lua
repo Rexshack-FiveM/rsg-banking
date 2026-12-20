@@ -22,9 +22,21 @@ local function addBlips()
 end
 
 ---------------------------------------------------------------- screen
+-- Keeps push-to-talk working while the screen has the mouse: the game ignores every other control meanwhile.
+local function holdControls()
+    CreateThread(function()
+        while isOpen do
+            DisableAllControlActions(0)
+            EnableControlAction(0, 249, true) -- push to talk
+            Wait(0)
+        end
+    end)
+end
+
 local function close()
     if not isOpen then return end
     isOpen = false
+    SetNuiFocusKeepInput(false)
     SetNuiFocus(false, false)
     SendNUIMessage({ action = 'hide' })
 end
@@ -38,6 +50,8 @@ local function open()
     end
     isOpen = true
     SetNuiFocus(true, true)
+    SetNuiFocusKeepInput(true)
+    holdControls()
     SendNUIMessage({ action = 'show', labels = labels, cash = res.cash, bank = res.bank, history = res.history, min = res.min, max = res.max })
 end
 
@@ -113,6 +127,6 @@ end
 
 AddEventHandler('onResourceStop', function(name)
     if name ~= GetCurrentResourceName() then return end
-    if isOpen then SetNuiFocus(false, false) end
+    if isOpen then SetNuiFocusKeepInput(false) SetNuiFocus(false, false) end
     for _, b in ipairs(blips) do if DoesBlipExist(b) then RemoveBlip(b) end end
 end)

@@ -85,6 +85,10 @@ Callback.register('deposit', function(src, amount) return move(src, 'deposit', a
 Callback.register('withdraw', function(src, amount) return move(src, 'withdraw', amount) end)
 
 AddEventHandler('playerDropped', function() stamps[source] = nil end)
+AddEventHandler('rsg-core:server:playerUnloaded', function(src) stamps[src] = nil end)
+AddEventHandler('rsg-core:server:characterDeleted', function(cid)
+    MySQL.update('DELETE FROM rsg_banking_transactions WHERE citizenid = ?', { cid })
+end)
 
 ---------------------------------------------------------------- database
 CreateThread(function()
