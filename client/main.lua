@@ -2,7 +2,7 @@ local labels = LocaleTable()
 local isOpen = false
 local blips = {}
 
-local function notify(msg) exports['rsg-core']:Notify(msg) end
+local function notify(msg, kind, icon) exports['rsg-core']:Notify({ description = msg, type = kind, icon = icon }) end
 
 ---------------------------------------------------------------- blips
 local function addBlips()
@@ -45,7 +45,7 @@ local function open()
     if isOpen then return end
     local res = Callback.await('open')
     if not res or not res.ok then
-        notify(L(res and res.err or 'err_generic'))
+        notify(L(res and res.err or 'err_generic'), 'error')
         return
     end
     isOpen = true
