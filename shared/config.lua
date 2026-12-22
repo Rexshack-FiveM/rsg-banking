@@ -76,7 +76,8 @@ Config.Loans = {
 }
 Config.Credit = { Start = 500, OnTime = 10, PaidOff = 40, Missed = -30, Default = -200 }
 
--- Company accounts: one per job. Only bosses (the job's highest grade, or BossGrade[job]) see them.
+-- Company accounts: one per job. Only bosses (the job's highest grade, or BossGrade[job]) see them. A job with a single grade
+-- (taxi, pizza, tow, salvage) has no boss, or every worker could empty its account; BossGrade = { taxi = 0 } would allow that.
 Config.Company = { Enabled = true, BossGrade = {}, Excluded = { unemployed = true } }
 
 -- Player owned banks.

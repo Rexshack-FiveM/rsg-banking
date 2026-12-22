@@ -22,7 +22,7 @@ Score 0 to 1000, starting at `Config.Credit.Start`. `Config.Loans.Limits` sets w
 `Loans.MinAccountHours` (48) stops players borrowing on a new character, sending the money away and deleting it. Deleting a character with an unpaid loan is logged with an alert.
 
 ## Company accounts
-Shown to the boss of the job being worked: the job's highest grade, or `Config.Company.BossGrade[job]`. Staff payments go to online players working that job.
+Shown to the boss of the job being worked: the job's highest grade, or `Config.Company.BossGrade[job]`. A job with only one grade (taxi, pizza, tow, salvage) has no boss unless you set `BossGrade` for it, because every worker would be one. Staff payments go to online players working that job.
 
 Server exports for other resources: `GetCompanyBalance(job)`, `AddCompanyMoney(job, amount, reason)`, `RemoveCompanyMoney(job, amount, reason)`. The last two return true or false. They do not take money from any player; take it first.
 
@@ -52,6 +52,10 @@ With rsg-target running and `Config.UseTarget`, branches are sphere zones and AT
 
 ## Not included
 Mortgages (the framework has no housing resource yet).
+
+## 2.0.1: fixes
+
+- A job with a single grade (taxi, pizza, tow, salvage) no longer makes every worker the boss of its company account. Set `Config.Company.BossGrade` for such a job if you want one.
 
 ## Support
 - https://buymeacoffee.com/rexshack

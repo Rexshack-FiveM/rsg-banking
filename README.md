@@ -1,4 +1,4 @@
-# rsg-banking 2.0.0
+# rsg-banking 2.0.1
 
 > **For FiveM for GTA V Enhanced only.** Not tested on a live server.
 
@@ -27,6 +27,10 @@ See DOCS.md for details.
 
 ## Discord log
 Channel `banking` through rsg-core: `set rsg_webhook_banking "https://discord.com/api/webhooks/..."` (or `set rsg_webhook`). Money moves, cards and PIN changes, loans, company accounts, bank ownership and the creator. Switches are at the bottom of the config.
+
+## 2.0.1: fixes
+
+- A job with a single grade (taxi, pizza, tow, salvage) no longer makes every worker the boss of its company account. Set `Config.Company.BossGrade` for such a job if you want one.
 
 ## Support
 - https://buymeacoffee.com/rexshack

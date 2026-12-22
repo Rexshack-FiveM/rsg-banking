@@ -1,5 +1,4 @@
 -- Bank and ATM locations: the config ones plus those admins make in game with /bankcreator.
-local core = exports['rsg-core']
 local fail, C = Bank.fail, Config.Creator
 
 local function fromConfig()

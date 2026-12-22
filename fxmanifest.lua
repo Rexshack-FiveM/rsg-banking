@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 name 'rsg-banking'
 author 'RexShack'
-version '2.0.0'
+version '2.0.1'
 repository 'https://github.com/Rexshack-FiveM/rsg-banking'
 description 'RSG banking for FiveM for GTA V Enhanced: accounts, cards, cash machines, transfers, savings, loans, company and player owned banks'
 shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua' }

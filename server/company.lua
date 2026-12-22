@@ -2,20 +2,22 @@
 local core = exports['rsg-core']
 local fail, C = Bank.fail, Config.Company
 
+-- The grade that makes somebody the boss. nil: nobody is, as in a job with a single grade, where every worker would be one.
 local function bossGrade(name)
     if C.BossGrade[name] then return C.BossGrade[name] end
     local job = (core:GetJobs() or {})[name]
     local top = 0
     for grade in pairs(job and job.grades or {}) do top = math.max(top, tonumber(grade) or 0) end
-    return top
+    return top > 0 and top or nil
 end
 
 -- The job the player is working, when they are its boss.
 local function companyOf(src)
     if not C.Enabled then return nil end
     local job = core:GetJob(src)
-    if not job or C.Excluded[job.name] or (job.grade or 0) < bossGrade(job.name) then return nil end
-    return job
+    if not job or C.Excluded[job.name] then return nil end
+    local boss = bossGrade(job.name)
+    return boss and (job.grade or 0) >= boss and job or nil
 end
 
 local function balance(job) return tonumber(MySQL.scalar.await('SELECT balance FROM rsg_banking_company WHERE job = ?', { job })) or 0 end
