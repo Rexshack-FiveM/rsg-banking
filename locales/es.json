@@ -26,5 +26,6 @@
   "err_bank": "No tienes tanto en el banco",
   "err_wait": "Espera un momento",
   "err_generic": "Algo salió mal, inténtalo de nuevo",
-  "target_open": "Abrir banco"
+  "target_open": "Abrir banco",
+  "close": "Cerrar"
 }

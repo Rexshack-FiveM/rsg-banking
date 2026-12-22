@@ -25,6 +25,10 @@ Every deposit and withdrawal (amount, cash and bank after). `Config.LogMin` sets
 ## Target
 With rsg-target running, hold the target key (Left Alt), aim at a teller spot and click "Open bank". Without it, or with `Config.UseTarget = false`, the marker and E are used.
 
+## 1.3.1: fixes
+
+- The close button has a label and the header icon is drawn instead of an emoji. New text key `close`.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

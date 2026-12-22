@@ -41,6 +41,17 @@ function toast(text, ok) {
   setTimeout(() => el.remove(), 2400)
 }
 
+// Bank building, drawn as SVG.
+function bankIcon() {
+  const ns = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(ns, 'svg')
+  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: '22', height: '22', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) svg.setAttribute(k, v)
+  const path = document.createElementNS(ns, 'path')
+  path.setAttribute('d', 'M3 9l9-6 9 6H3zM5 11v7M10 11v7M14 11v7M19 11v7M3 21h18')
+  svg.append(path)
+  return svg
+}
+
 function renderBalances() {
   cashEl.textContent = money(S.cash)
   bankEl.textContent = money(S.bank)
@@ -106,8 +117,8 @@ function render() {
     withdraw: h('button', { class: 'btn', text: t('withdraw'), onclick: () => setMode('withdraw') }),
   }
   root.replaceChildren(h('div', { class: 'screen' },
-    h('div', { class: 'head' }, h('div', { class: 'logo', text: '🏦' }), h('h2', { text: t('title') }),
-      h('button', { class: 'btn small', text: '✕', onclick: () => post('close') })),
+    h('div', { class: 'head' }, h('div', { class: 'logo' }, bankIcon()), h('h2', { text: t('title') }),
+      h('button', { class: 'btn small', text: '✕', title: t('close'), ariaLabel: t('close'), onclick: () => post('close') })),
     h('div', { class: 'body' },
       h('div', { class: 'balances' },
         h('div', { class: 'card' }, h('div', { class: 'sub', text: t('cash') }), cashEl),

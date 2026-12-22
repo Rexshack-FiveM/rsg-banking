@@ -26,5 +26,6 @@
   "err_bank": "Nu ai atât în bancă",
   "err_wait": "Așteaptă un moment",
   "err_generic": "Ceva nu a mers bine, încearcă din nou",
-  "target_open": "Deschide banca"
+  "target_open": "Deschide banca",
+  "close": "Închide"
 }
