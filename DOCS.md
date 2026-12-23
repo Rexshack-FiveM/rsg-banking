@@ -50,15 +50,19 @@ With rsg-target running and `Config.UseTarget`, branches are sphere zones and AT
 ## Language
 `setr rsg_locale "xx"` (en, de, el, es, fr, ja, nl, pl, pt-br, ro).
 
-## Not included
-Mortgages (the framework has no housing resource yet).
-
 ## 2.0.1: fixes
 
 - A job with a single grade (taxi, pizza, tow, salvage) no longer makes every worker the boss of its company account. Set `Config.Company.BossGrade` for such a job if you want one.
 
 ## 2.0.2: job ranks
 `Config.Company.BossGrade[job] = false` means that nobody is the boss of that company account. It is set for `taxi`, `pizza`, `tow`, `salvage`, `garbage`, `mechanic` and `realestate`, because their highest rank can now be reached by promotion.
+
+## 2.1.0: mortgages
+Homes can be bought with a mortgage in rsg-housing 1.1.0, which holds the debt and takes the payments. This resource provides the credit score: below `Config.Mortgage.MinScore` (rsg-housing) the bank refuses, and the payments change the score with the values of `Config.Credit`. The Loans page of a branch lists running mortgages. They are apart from the one loan a character can have here.
+
+Also fixed: percentages on the bank page showed two percent signs.
+
+Server exports: `GetCreditScore(citizenid)` and `ChangeCredit(citizenid, 'OnTime' | 'PaidOff' | 'Missed' | 'Default')`.
 
 ## Support
 - https://buymeacoffee.com/rexshack

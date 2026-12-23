@@ -245,5 +245,7 @@
   "err_fixed": "Les emplacements de la config ne peuvent pas être retirés ici",
   "err_owned": "Cette banque a un propriétaire",
   "err_new_account": "Votre compte est trop récent pour emprunter",
-  "loan_new_account": "Vous pourrez faire une demande dans environ %s heures."
+  "loan_new_account": "Vous pourrez faire une demande dans environ %s heures.",
+  "mortgages": "Prêts immobiliers",
+  "mortgage_hint": "Paie d'avance ou solde un prêt dans tes logements, avec l'appli des logements du téléphone."
 }

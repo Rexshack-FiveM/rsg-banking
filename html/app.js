@@ -4,7 +4,7 @@ const S = { labels: {}, data: null, creator: null, tab: 'overview', busy: false,
 const t = (key, ...args) => {
   let text = S.labels[key] ?? key
   for (const a of args) text = text.replace('%s', a)
-  return text
+  return text.replaceAll('%%', '%')
 }
 const known = key => S.labels[key] !== undefined
 const num = n => Number(n || 0).toLocaleString()
@@ -279,7 +279,10 @@ const TABS = {
       right = box(t('apply'), amount, choices, summary, h('div', { class: 'muted', text: t('every_hours', l.hours) }),
         button(t('apply'), () => act('loanApply', { amount: amount.value, term: S.term }), 'primary'))
     }
-    return [h('div', { class: 'cols' }, score, right)]
+    const homes = arr(l.mortgages)
+    return [h('div', { class: 'cols' }, score, right), homes.length ? box(t('mortgages'), homes.flatMap(m => [h('div', { class: 'line split' }, h('b', { text: m.name })),
+      kv(t('still_owed'), `${money(m.debt)} / ${money(m.total)}`), kv(t('next_payment'), `${money(m.weekly)} · ${duration(m.nextIn)}`), m.missed > 0 && kv(t('missed'), String(m.missed), true)]),
+      h('div', { class: 'muted', text: t('mortgage_hint') })) : null]
   },
 
   company() {

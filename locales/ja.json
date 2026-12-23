@@ -245,5 +245,7 @@
   "err_fixed": "設定ファイルの場所はここでは削除できません",
   "err_owned": "この銀行にはオーナーがいます",
   "err_new_account": "口座が新しすぎるため借りられません",
-  "loan_new_account": "約%s時間後に申し込めます。"
+  "loan_new_account": "約%s時間後に申し込めます。",
+  "mortgages": "住宅ローン",
+  "mortgage_hint": "スマホの住宅アプリの自分の家から、前払いや完済ができます。"
 }

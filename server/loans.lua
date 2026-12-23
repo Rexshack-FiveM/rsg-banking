@@ -39,8 +39,25 @@ Bank.providers[#Bank.providers + 1] = function(out, _, s, d, acc)
         info.current = { status = r.status, principal = r.principal, total = r.total, paid = r.paid, instalment = math.min(r.instalment, left), left = left, settle = settle,
             missed = r.missed, nextIn = r.status == 'active' and math.max(0, r.next_due - os.time()) or nil }
     end
+    if GetResourceState('rsg-housing') == 'started' then
+        local ok, list = pcall(function() return exports['rsg-housing']:GetMortgages(d.citizenid) end)
+        if ok and list and #list > 0 then info.mortgages = list end
+    end
     out.loan = info
 end
+
+-- For mortgages (rsg-housing). The score, with an account made when there is none yet.
+exports('GetCreditScore', function(cid)
+    local acc = type(cid) == 'string' and Bank.account(cid)
+    return acc and tonumber(acc.score) or nil
+end)
+-- what: a name from Config.Credit: OnTime, PaidOff, Missed or Default.
+exports('ChangeCredit', function(cid, what)
+    local delta = what ~= 'Start' and Config.Credit[what]
+    if type(cid) ~= 'string' or not delta then return false end
+    Bank.score(cid, delta)
+    return true
+end)
 
 Bank.action('loanApply', { bankOnly = true }, function(src, data, s, d)
     if not LC.Enabled then return fail('err_invalid') end

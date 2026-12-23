@@ -245,5 +245,7 @@
   "err_fixed": "Standorte aus der Config können hier nicht entfernt werden",
   "err_owned": "Diese Bank hat einen Inhaber",
   "err_new_account": "Dein Konto ist noch zu neu für einen Kredit",
-  "loan_new_account": "Du kannst in etwa %s Stunden beantragen."
+  "loan_new_account": "Du kannst in etwa %s Stunden beantragen.",
+  "mortgages": "Hypotheken",
+  "mortgage_hint": "Unter „Meine Wohnungen“ in der Wohnungs-App auf dem Handy kannst du vorauszahlen oder ablösen."
 }

@@ -245,5 +245,7 @@
   "err_fixed": "Config locations cannot be removed here",
   "err_owned": "Someone owns this bank",
   "err_new_account": "Your account is too new to borrow",
-  "loan_new_account": "You can apply in about %s hours."
+  "loan_new_account": "You can apply in about %s hours.",
+  "mortgages": "Mortgages",
+  "mortgage_hint": "Pay ahead or pay off a mortgage under My homes, in the Homes app on your phone."
 }

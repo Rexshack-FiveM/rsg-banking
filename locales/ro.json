@@ -245,5 +245,7 @@
   "err_fixed": "Locațiile din config nu pot fi șterse aici",
   "err_owned": "Această bancă are proprietar",
   "err_new_account": "Contul tău este prea nou pentru un credit",
-  "loan_new_account": "Poți aplica în aproximativ %s ore."
+  "loan_new_account": "Poți aplica în aproximativ %s ore.",
+  "mortgages": "Ipoteci",
+  "mortgage_hint": "Plătește în avans sau achită ipoteca la locuințele tale, în aplicația de locuințe din telefon."
 }

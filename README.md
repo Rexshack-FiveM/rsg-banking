@@ -35,6 +35,9 @@ Channel `banking` through rsg-core: `set rsg_webhook_banking "https://discord.co
 ## 2.0.2: job ranks
 `Config.Company.BossGrade[job] = false` means that nobody is the boss of that company account. It is set for `taxi`, `pizza`, `tow`, `salvage`, `garbage`, `mechanic` and `realestate`, because their highest rank can now be reached by promotion.
 
+## 2.1.0: mortgages
+The Loans page shows the mortgages of rsg-housing 1.1.0, and they use the credit score.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

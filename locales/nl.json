@@ -245,5 +245,7 @@
   "err_fixed": "Locaties uit de config kun je hier niet verwijderen",
   "err_owned": "Deze bank heeft een eigenaar",
   "err_new_account": "Je rekening is te nieuw om te lenen",
-  "loan_new_account": "Je kunt over ongeveer %s uur aanvragen."
+  "loan_new_account": "Je kunt over ongeveer %s uur aanvragen.",
+  "mortgages": "Hypotheken",
+  "mortgage_hint": "Vooruitbetalen of aflossen kan bij je eigen woningen, in de woningapp op je telefoon."
 }

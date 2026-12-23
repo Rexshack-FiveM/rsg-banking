@@ -245,5 +245,7 @@
   "err_fixed": "Locais da config não podem ser removidos aqui",
   "err_owned": "Este banco tem dono",
   "err_new_account": "Sua conta é nova demais para pegar empréstimo",
-  "loan_new_account": "Você poderá pedir em cerca de %s horas."
+  "loan_new_account": "Você poderá pedir em cerca de %s horas.",
+  "mortgages": "Financiamentos",
+  "mortgage_hint": "Adiante parcelas ou quite o financiamento nas suas casas, no aplicativo de casas do celular."
 }

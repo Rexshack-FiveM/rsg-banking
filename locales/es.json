@@ -245,5 +245,7 @@
   "err_fixed": "Las ubicaciones de la configuración no se pueden quitar aquí",
   "err_owned": "Este banco tiene propietario",
   "err_new_account": "Tu cuenta es demasiado nueva para pedir",
-  "loan_new_account": "Podrás solicitarlo en unas %s horas."
+  "loan_new_account": "Podrás solicitarlo en unas %s horas.",
+  "mortgages": "Hipotecas",
+  "mortgage_hint": "Adelanta pagos o liquida la hipoteca en tus viviendas, en la app de viviendas del móvil."
 }

@@ -245,5 +245,7 @@
   "err_fixed": "Miejsc z configu nie można tu usunąć",
   "err_owned": "Ten bank ma właściciela",
   "err_new_account": "Twoje konto jest zbyt nowe na pożyczkę",
-  "loan_new_account": "Możesz złożyć wniosek za około %s godz."
+  "loan_new_account": "Możesz złożyć wniosek za około %s godz.",
+  "mortgages": "Kredyty hipoteczne",
+  "mortgage_hint": "Zapłać z góry lub spłać całość przy swoich mieszkaniach, w aplikacji mieszkań w telefonie."
 }
