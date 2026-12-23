@@ -32,6 +32,9 @@ Channel `banking` through rsg-core: `set rsg_webhook_banking "https://discord.co
 
 - A job with a single grade (taxi, pizza, tow, salvage) no longer makes every worker the boss of its company account. Set `Config.Company.BossGrade` for such a job if you want one.
 
+## 2.0.2: job ranks
+`Config.Company.BossGrade[job] = false` means that nobody is the boss of that company account. It is set for `taxi`, `pizza`, `tow`, `salvage`, `garbage` and `mechanic`, because their highest rank can now be reached by promotion.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

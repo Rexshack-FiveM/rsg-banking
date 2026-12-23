@@ -4,7 +4,7 @@ local fail, C = Bank.fail, Config.Company
 
 -- The grade that makes somebody the boss. nil: nobody is, as in a job with a single grade, where every worker would be one.
 local function bossGrade(name)
-    if C.BossGrade[name] then return C.BossGrade[name] end
+    if C.BossGrade[name] ~= nil then return C.BossGrade[name] or nil end
     local job = (core:GetJobs() or {})[name]
     local top = 0
     for grade in pairs(job and job.grades or {}) do top = math.max(top, tonumber(grade) or 0) end
