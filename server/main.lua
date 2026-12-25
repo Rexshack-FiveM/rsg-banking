@@ -94,6 +94,12 @@ function Bank.score(cid, delta)
     MySQL.update.await('UPDATE rsg_banking_accounts SET score = LEAST(1000, GREATEST(0, score + ?)) WHERE citizenid = ?', { delta, cid })
 end
 
+-- Money that appears or disappears outside the cash and bank of a player (interest, a full vault), for the ledger of rsg-economy.
+-- amount: negative when it is gone.
+function Bank.ledger(cid, amount, reason)
+    TriggerEvent('rsg-core:server:offlineMoneyChanged', cid or '', 'bank', amount, reason, RES)
+end
+
 ---------------------------------------------------------------- money for someone who may be offline
 local function queue(cid, amount, label, detail)
     return MySQL.insert.await('INSERT INTO rsg_banking_pending (citizenid, amount, label, detail, created) VALUES (?, ?, ?, ?, ?)',
@@ -231,7 +237,7 @@ end
 
 -- Takes a fee from the bank account. It goes to the branch vault when the branch has an owner, else to the treasury.
 function Bank.takeFee(src, fee, kind, owned)
-    if not core:RemoveMoney(src, 'bank', fee, 'fee:' .. kind) then return 0 end
+    if not core:RemoveMoney(src, 'bank', fee, (owned and 'transfer:fee_' or 'fee:') .. kind) then return 0 end
     Bank.recordFor(src, 'out', fee, 'fee')
     if owned then Bank.toVault(owned.bank, fee) else Economy.Deposit(fee, kind .. ' fee') end
     return fee
@@ -243,7 +249,7 @@ Bank.action('deposit', {}, function(src, data, s, d)
     if (d.money.cash or 0) < amount then return fail('err_cash') end
     if not core:RemoveMoney(src, 'cash', amount, 'transfer:bank_deposit') then return fail('err_generic') end
     if not core:AddMoney(src, 'bank', amount, 'transfer:bank_deposit') then
-        core:AddMoney(src, 'cash', amount, 'refund:bank')
+        core:AddMoney(src, 'cash', amount, 'transfer:bank_back')
         return fail('err_generic')
     end
     Bank.recordFor(src, 'deposit', amount, s.mode == 'atm' and 'atm' or 'counter')
@@ -270,7 +276,7 @@ Bank.action('withdraw', {}, function(src, data, s, d)
     if not fresh or (fresh.money.bank or 0) < amount + fee then return fail('err_bank') end
     if not core:RemoveMoney(src, 'bank', amount, 'transfer:bank_withdraw') then return fail('err_generic') end
     if not core:AddMoney(src, 'cash', amount, 'transfer:bank_withdraw') then
-        core:AddMoney(src, 'bank', amount, 'refund:bank')
+        core:AddMoney(src, 'bank', amount, 'transfer:bank_back')
         return fail('err_generic')
     end
     Bank.recordFor(src, 'withdraw', amount, s.mode == 'atm' and 'atm' or 'counter')
@@ -297,7 +303,7 @@ Bank.action('transfer', { bankOnly = true }, function(src, data, _, d)
     if not core:RemoveMoney(src, 'bank', amount, 'transfer:bank_send') then return fail('err_bank') end
     local suffix = note ~= '' and (': ' .. note) or ''
     if not Bank.send(target.citizenid, amount, 'transfer', Bank.name(d) .. suffix) then
-        core:AddMoney(src, 'bank', amount, 'refund:bank')
+        core:AddMoney(src, 'bank', amount, 'transfer:bank_back')
         return fail('err_generic')
     end
     Bank.recordFor(src, 'out', amount, 'transfer', target.name .. suffix)
@@ -327,7 +333,7 @@ Bank.action('savingsIn', { bankOnly = true }, function(src, data, _, d)
     Bank.account(d.citizenid, Bank.name(d))
     if not core:RemoveMoney(src, 'bank', amount, 'transfer:bank_savings') then return fail('err_bank') end
     if MySQL.update.await('UPDATE rsg_banking_accounts SET savings = savings + ? WHERE citizenid = ?', { amount, d.citizenid }) ~= 1 then
-        core:AddMoney(src, 'bank', amount, 'refund:bank')
+        core:AddMoney(src, 'bank', amount, 'transfer:bank_back')
         return fail('err_generic')
     end
     Bank.recordFor(src, 'out', amount, 'savings')
@@ -362,6 +368,7 @@ CreateThread(function()
             local pay = savings and math.min(cfg.MaxInterest, math.floor(savings * cfg.InterestPercent / 100)) or 0
             if pay > 0 then
                 MySQL.update.await('UPDATE rsg_banking_accounts SET savings = savings + ? WHERE citizenid = ?', { pay, cid })
+                Bank.ledger(cid, pay, 'bank:interest')
                 Bank.record(cid, 'in', pay, 'interest')
                 Bank.notify(src, 'interest_paid', 'success', pay)
             end
@@ -417,6 +424,10 @@ AddEventHandler('rsg-core:server:playerLoaded', function(src, d)
 end)
 
 AddEventHandler('rsg-core:server:characterDeleted', function(cid)
+    -- savings and money on its way go with the character
+    local gone = tonumber(MySQL.scalar.await('SELECT COALESCE(SUM(savings), 0) FROM rsg_banking_accounts WHERE citizenid = ?', { cid })) or 0
+    gone = gone + (tonumber(MySQL.scalar.await('SELECT COALESCE(SUM(amount), 0) FROM rsg_banking_pending WHERE citizenid = ?', { cid })) or 0)
+    if gone > 0 then Bank.ledger(cid, -math.floor(gone), 'character:deleted') end
     local owed = tonumber(MySQL.scalar.await("SELECT COALESCE(SUM(total - paid), 0) FROM rsg_banking_loans WHERE citizenid = ? AND status IN ('active', 'defaulted')", { cid })) or 0
     if owed > 0 then
         Bank.log(Config.LogLoans, 'deleted_debt', nil, 'Character deleted with an unpaid loan', 'alert', { { name = 'Citizen ID', value = tostring(cid):sub(1, 12) }, { name = 'Owed', value = '$' .. owed } })

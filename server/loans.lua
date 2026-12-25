@@ -121,7 +121,8 @@ end
 -- timed: taken by the instalment timer on its date (this is what earns credit score).
 local function apply(src, r, part, credit, timed)
     local d = core:GetPlayerData(src)
-    if not d or (d.money.bank or 0) < part or not core:RemoveMoney(src, 'bank', part, 'loan:repayment') then return false end
+    local vault = r.bank ~= '' and Bank.isOwned(r.bank) -- repaid into the vault: that money only moves
+    if not d or (d.money.bank or 0) < part or not core:RemoveMoney(src, 'bank', part, vault and 'transfer:loan_repayment' or 'loan:repayment') then return false end
     Bank.recordFor(src, 'out', part, 'repay')
     local paid = math.min(r.total, r.paid + credit)
     local done = paid >= r.total
@@ -129,7 +130,7 @@ local function apply(src, r, part, credit, timed)
     local due = done and 0 or (timed and math.max(r.next_due + interval, os.time() + math.floor(interval / 2)) or r.next_due + interval)
     local status = done and 'paid' or r.status
     MySQL.update.await('UPDATE rsg_banking_loans SET paid = ?, missed = 0, next_due = ?, status = ? WHERE id = ?', { paid, due, status, r.id })
-    if r.bank ~= '' and Bank.isOwned(r.bank) then Bank.toVault(r.bank, part) end
+    if vault then Bank.toVault(r.bank, part) end
     if r.status == 'active' then
         if timed and r.missed == 0 then Bank.score(r.citizenid, Config.Credit.OnTime) end
         -- the bonus is only for loans that ran for a while, so borrowing and repaying at once earns nothing

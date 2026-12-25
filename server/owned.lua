@@ -24,10 +24,11 @@ local function places(r) return O.MaxStaff + r.up_staff * O.Upgrades.staff.add e
 -- Money earned by a branch. What the vault cannot hold goes to the treasury.
 function Bank.toVault(key, amount)
     local r = Bank.ownedBank(key)
-    if not r then Economy.Deposit(amount, 'bank earnings') return end
+    -- the player paid with a 'transfer' reason: only what does not reach a vault leaves the players' money
+    if not r then Bank.ledger('', -amount, 'fee:bank') Economy.Deposit(amount, 'bank earnings') return end
     local fits = math.max(0, math.min(amount, capacity(r) - r.vault))
     if fits > 0 and MySQL.update.await('UPDATE rsg_banking_banks SET vault = vault + ? WHERE bank = ?', { fits, key }) ~= 1 then fits = 0 end
-    if amount > fits then Economy.Deposit(amount - fits, 'bank vault full') end
+    if amount > fits then Bank.ledger('', fits - amount, 'fee:bank') Economy.Deposit(amount - fits, 'bank vault full') end
 end
 
 local function roleOf(key, cid)
@@ -56,7 +57,11 @@ end
 function Bank.releaseOwner(cid)
     local keys = {}
     for key, r in pairs(owned) do if r.owner == cid then keys[#keys + 1] = key end end
-    for _, key in ipairs(keys) do release(key) end
+    for _, key in ipairs(keys) do
+        local r = Bank.ownedBank(key)
+        if r and r.vault > 0 then Bank.ledger(cid, -math.floor(r.vault), 'character:deleted') end
+        release(key)
+    end
 end
 
 local function priceOf(loc) return loc.price and loc.price > 0 and loc.price or O.Price end
@@ -140,7 +145,7 @@ action('vaultIn', MANAGERS, function(src, data, s, d, r)
     if r.vault + amount > capacity(r) then return fail('err_vault_full') end
     if (d.money.bank or 0) < amount or not core:RemoveMoney(src, 'bank', amount, 'transfer:vault_in') then return fail('err_bank') end
     if MySQL.update.await('UPDATE rsg_banking_banks SET vault = vault + ? WHERE bank = ?', { amount, s.key }) ~= 1 then
-        core:AddMoney(src, 'bank', amount, 'refund:vault') -- sold while this was running
+        core:AddMoney(src, 'bank', amount, 'transfer:vault_back') -- sold while this was running
         return fail('err_generic')
     end
     Bank.recordFor(src, 'out', amount, 'vault', s.label)
@@ -226,9 +231,11 @@ action('bankSell', OWNER, function(src, _, s, d, r)
     -- delete only while the vault is still what is being paid out, so a deposit made meanwhile is never lost
     local vault = Bank.ownedBank(s.key).vault
     if MySQL.update.await('DELETE FROM rsg_banking_banks WHERE bank = ? AND owner = ? AND vault = ?', { s.key, d.citizenid, vault }) ~= 1 then return fail('err_wait') end
-    local back = math.floor(r.price * O.SellBack) + vault
+    local value = math.floor(r.price * O.SellBack)
+    local back = value + vault
     release(s.key, true)
     if back > 0 then
+        if value > 0 then Bank.ledger(d.citizenid, value, 'refund:bank_purchase') end -- the rest was in the vault already
         if core:AddMoney(src, 'bank', back, 'transfer:bank_sale') then Bank.recordFor(src, 'in', back, 'business', s.label)
         else Bank.send(d.citizenid, back, 'business', s.label) end
     end

@@ -64,6 +64,12 @@ Also fixed: percentages on the bank page showed two percent signs.
 
 Server exports: `GetCreditScore(citizenid)` and `ChangeCredit(citizenid, 'OnTime' | 'PaidOff' | 'Missed' | 'Default')`.
 
+## 2.1.1: economy
+- Interest is reported to rsg-economy as money created (`bank:interest`).
+- Fees and loan repayments that go to the vault of an owned branch are neutral (`transfer:fee_<kind>`, `transfer:loan_repayment`): the money only moves. What does not fit in the vault is `fee:bank`.
+- Selling a branch reports the part of the price paid back as `refund:bank_purchase`.
+- Savings, waiting payments and vaults that go with a deleted character are `character:deleted`.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
