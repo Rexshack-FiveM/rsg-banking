@@ -70,6 +70,9 @@ Server exports: `GetCreditScore(citizenid)` and `ChangeCredit(citizenid, 'OnTime
 - Selling a branch reports the part of the price paid back as `refund:bank_purchase`.
 - Savings, waiting payments and vaults that go with a deleted character are `character:deleted`.
 
+## 2.1.2: newspaper round and forklift jobs
+`Config.Company.BossGrade` is also `false` for `newspaper` and `forklift`: nobody is the boss of those company accounts, because their highest rank can be reached by promotion.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
