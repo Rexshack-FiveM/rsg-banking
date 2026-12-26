@@ -333,7 +333,7 @@ Bank.action('savingsIn', { bankOnly = true }, function(src, data, _, d)
     Bank.account(d.citizenid, Bank.name(d))
     if not core:RemoveMoney(src, 'bank', amount, 'transfer:bank_savings') then return fail('err_bank') end
     if MySQL.update.await('UPDATE rsg_banking_accounts SET savings = savings + ? WHERE citizenid = ?', { amount, d.citizenid }) ~= 1 then
-        core:AddMoney(src, 'bank', amount, 'transfer:bank_back')
+        core:PayCharacter(d.citizenid, 'bank', amount, 'transfer:bank_back')
         return fail('err_generic')
     end
     Bank.recordFor(src, 'out', amount, 'savings')

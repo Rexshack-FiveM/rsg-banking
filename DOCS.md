@@ -79,3 +79,6 @@ Server exports: `GetCreditScore(citizenid)` and `ChangeCredit(citizenid, 'OnTime
 
 ## 2.1.3: armoured van and medicine courier jobs
 `Config.Company.BossGrade` is also `false` for `armouredvan` and `medcourier`, because their highest rank can be reached by promotion.
+
+## 2.1.4: fixes
+Money on its way to the savings always comes back when it could not be saved, also when the player left meanwhile. Needs rsg-core 2.24.0.
