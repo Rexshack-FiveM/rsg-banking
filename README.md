@@ -44,3 +44,6 @@ The Loans page shows the mortgages of rsg-housing 1.1.0, and they use the credit
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
+
+## 2.1.3: armoured van and medicine courier jobs
+`Config.Company.BossGrade` is also `false` for `armouredvan` and `medcourier`, because their highest rank can be reached by promotion.

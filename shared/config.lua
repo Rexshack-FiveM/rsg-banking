@@ -79,7 +79,7 @@ Config.Credit = { Start = 500, OnTime = 10, PaidOff = 40, Missed = -30, Default 
 -- Company accounts: one per job. Only bosses (the job's highest grade, or BossGrade[job]) see them. A job with a single grade
 -- has no boss, or every worker could empty its account.
 -- false: nobody is the boss. The jobs below promote people by themselves (rsg-jobcentre), so their highest grade is not a boss.
-Config.Company = { Enabled = true, BossGrade = { taxi = false, pizza = false, newspaper = false, forklift = false, tow = false, salvage = false, garbage = false, mechanic = false, realestate = false }, Excluded = { unemployed = true } }
+Config.Company = { Enabled = true, BossGrade = { taxi = false, pizza = false, newspaper = false, forklift = false, armouredvan = false, medcourier = false, tow = false, salvage = false, garbage = false, mechanic = false, realestate = false }, Excluded = { unemployed = true } }
 
 -- Player owned banks.
 Config.Owned = {

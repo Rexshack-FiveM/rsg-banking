@@ -76,3 +76,6 @@ Server exports: `GetCreditScore(citizenid)` and `ChangeCredit(citizenid, 'OnTime
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
+
+## 2.1.3: armoured van and medicine courier jobs
+`Config.Company.BossGrade` is also `false` for `armouredvan` and `medcourier`, because their highest rank can be reached by promotion.
