@@ -82,3 +82,6 @@ Server exports: `GetCreditScore(citizenid)` and `ChangeCredit(citizenid, 'OnTime
 
 ## 2.1.4: fixes
 Money on its way to the savings always comes back when it could not be saved, also when the player left meanwhile. Needs rsg-core 2.24.0.
+
+## 2.1.5: fixes
+Money from a loan, the savings, the vault or a refund goes to the character by citizen ID, so it still arrives when the player leaves the server in that moment. Needs rsg-core 2.24.0.

@@ -303,7 +303,7 @@ Bank.action('transfer', { bankOnly = true }, function(src, data, _, d)
     if not core:RemoveMoney(src, 'bank', amount, 'transfer:bank_send') then return fail('err_bank') end
     local suffix = note ~= '' and (': ' .. note) or ''
     if not Bank.send(target.citizenid, amount, 'transfer', Bank.name(d) .. suffix) then
-        core:AddMoney(src, 'bank', amount, 'transfer:bank_back')
+        core:PayCharacter(d.citizenid, 'bank', amount, 'transfer:bank_back')
         return fail('err_generic')
     end
     Bank.recordFor(src, 'out', amount, 'transfer', target.name .. suffix)
@@ -347,7 +347,7 @@ Bank.action('savingsOut', { bankOnly = true }, function(src, data, _, d)
     if MySQL.update.await('UPDATE rsg_banking_accounts SET savings = savings - ? WHERE citizenid = ? AND savings >= ?', { amount, d.citizenid, amount }) ~= 1 then
         return fail('err_savings')
     end
-    if not core:AddMoney(src, 'bank', amount, 'transfer:bank_savings') then
+    if not core:PayCharacter(d.citizenid, 'bank', amount, 'transfer:bank_savings') then
         MySQL.update.await('UPDATE rsg_banking_accounts SET savings = savings + ? WHERE citizenid = ?', { amount, d.citizenid })
         return fail('err_generic')
     end

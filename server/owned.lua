@@ -115,7 +115,7 @@ Bank.action('bankBuy', { bankOnly = true }, function(src, _, s, d)
     local ok, n = pcall(MySQL.update.await, 'INSERT IGNORE INTO rsg_banking_banks (bank, owner, owner_name, price) VALUES (?, ?, ?, ?)', { s.key, d.citizenid, Bank.name(d), price })
     buying[d.citizenid] = nil
     if not ok or n ~= 1 then
-        if not core:AddMoney(src, 'bank', price, 'refund:bank_purchase') then Bank.send(d.citizenid, price, 'business', loc.label) end
+        if not core:PayCharacter(d.citizenid, 'bank', price, 'refund:bank_purchase') then Bank.send(d.citizenid, price, 'business', loc.label) end
         return fail('err_sold')
     end
     owned[s.key] = MySQL.single.await('SELECT * FROM rsg_banking_banks WHERE bank = ?', { s.key })
@@ -145,7 +145,7 @@ action('vaultIn', MANAGERS, function(src, data, s, d, r)
     if r.vault + amount > capacity(r) then return fail('err_vault_full') end
     if (d.money.bank or 0) < amount or not core:RemoveMoney(src, 'bank', amount, 'transfer:vault_in') then return fail('err_bank') end
     if MySQL.update.await('UPDATE rsg_banking_banks SET vault = vault + ? WHERE bank = ?', { amount, s.key }) ~= 1 then
-        core:AddMoney(src, 'bank', amount, 'transfer:vault_back') -- sold while this was running
+        core:PayCharacter(d.citizenid, 'bank', amount, 'transfer:vault_back') -- sold while this was running
         return fail('err_generic')
     end
     Bank.recordFor(src, 'out', amount, 'vault', s.label)
@@ -153,11 +153,11 @@ action('vaultIn', MANAGERS, function(src, data, s, d, r)
     return Bank.state(src, L('vault_in', amount))
 end)
 
-action('vaultOut', OWNER, function(src, data, s)
+action('vaultOut', OWNER, function(src, data, s, d)
     local amount, err = Bank.amount(data)
     if not amount then return fail(err) end
     if MySQL.update.await('UPDATE rsg_banking_banks SET vault = vault - ? WHERE bank = ? AND vault >= ?', { amount, s.key, amount }) ~= 1 then return fail('err_vault') end
-    if not core:AddMoney(src, 'bank', amount, 'transfer:vault_out') then
+    if not core:PayCharacter(d.citizenid, 'bank', amount, 'transfer:vault_out') then
         MySQL.update.await('UPDATE rsg_banking_banks SET vault = vault + ? WHERE bank = ?', { amount, s.key })
         return fail('err_generic')
     end

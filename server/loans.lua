@@ -80,7 +80,7 @@ Bank.action('loanApply', { bankOnly = true }, function(src, data, s, d)
     Bank.log(Config.LogLoans, 'loan', src, owned and 'Loan requested' or 'Loan paid out', amount >= Config.LogAlert and 'alert' or 'info',
         { { name = 'Amount', value = '$' .. amount }, { name = 'To repay', value = '$' .. total }, { name = 'Bank', value = s.label } })
     if not owned then
-        if not core:AddMoney(src, 'bank', amount, 'loan:disburse') then
+        if not core:PayCharacter(d.citizenid, 'bank', amount, 'loan:disburse') then
             MySQL.update.await('DELETE FROM rsg_banking_loans WHERE id = ?', { id })
             return fail('err_generic')
         end
