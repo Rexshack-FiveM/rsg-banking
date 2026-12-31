@@ -73,6 +73,9 @@ Server exports: `GetCreditScore(citizenid)` and `ChangeCredit(citizenid, 'OnTime
 ## 2.1.2: newspaper round and forklift jobs
 `Config.Company.BossGrade` is also `false` for `newspaper` and `forklift`: nobody is the boss of those company accounts, because their highest rank can be reached by promotion.
 
+## Owner on the map (2.2.0)
+The icon on the map shows who owns the business: Bank (Mia Jones). It changes for everybody online as soon as it is bought, sold or taken back. A branch without an owner keeps the name "Bank". `Config.BlipOwner` sets how it is written; `false` leaves the owner out. The server sends the name saved with the purchase (`owner_name`). Not tested in game yet.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

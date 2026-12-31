@@ -9,6 +9,9 @@ function Bank.loadOwned()
 end
 
 function Bank.isOwned(key) return owned[key] ~= nil end
+function Bank.ownerName(key) return O.Enabled and owned[key] and owned[key].owner_name or nil end
+-- Everybody's map shows who owns the branch.
+local function showOwner(key) TriggerClientEvent('rsg-banking:client:owner', -1, key, Bank.ownerName(key)) end
 
 -- The owner record of a branch with a fresh vault figure, or nil.
 function Bank.ownedBank(key)
@@ -48,6 +51,7 @@ end
 
 local function release(key, deleted)
     owned[key] = nil
+    showOwner(key)
     if not deleted then MySQL.update.await('DELETE FROM rsg_banking_banks WHERE bank = ?', { key }) end
     MySQL.update.await('DELETE FROM rsg_banking_staff WHERE bank = ?', { key })
     MySQL.update.await("UPDATE rsg_banking_loans SET status = 'rejected' WHERE bank = ? AND status = 'pending'", { key })
@@ -119,6 +123,7 @@ Bank.action('bankBuy', { bankOnly = true }, function(src, _, s, d)
         return fail('err_sold')
     end
     owned[s.key] = MySQL.single.await('SELECT * FROM rsg_banking_banks WHERE bank = ?', { s.key })
+    showOwner(s.key)
     Bank.recordFor(src, 'out', price, 'business', loc.label)
     Economy.Collect(price, 'sales tax: bank purchase')
     log(src, 'Bank bought', 'alert', { { name = 'Bank', value = loc.label }, { name = 'Price', value = '$' .. price } })

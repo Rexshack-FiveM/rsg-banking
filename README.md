@@ -54,5 +54,8 @@ Money on its way to the savings always comes back when it could not be saved, al
 ## 2.1.5: fixes
 Money from a loan, the savings, the vault or a refund goes to the character by citizen ID, so it still arrives when the player leaves the server in that moment. Needs rsg-core 2.24.0.
 
+## 2.2.0: the owner on the map
+The icon on the map shows who owns the business: Bank (Mia Jones). It changes for everybody online as soon as it is bought, sold or taken back. A branch without an owner keeps the name "Bank". `Config.BlipOwner` sets how it is written; `false` leaves the owner out.
+
 ## License
 Copyright (C) 2026 RexShack. Released under the [GNU General Public License v3.0](LICENSE) (GPLv3).

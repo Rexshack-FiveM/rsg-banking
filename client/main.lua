@@ -90,9 +90,12 @@ end
 ---------------------------------------------------------------- blips, props and targets
 local function useTarget() return Config.UseTarget and GetResourceState('rsg-target') == 'started' end
 
-local function removeAll()
+local function removeBlips()
     for _, b in ipairs(blips) do if DoesBlipExist(b) then RemoveBlip(b) end end
     blips = {}
+end
+local function removeAll()
+    removeBlips()
     if GetResourceState('rsg-target') == 'started' then
         for _, id in ipairs(zones) do exports['rsg-target']:removeZone(id) end
     end
@@ -101,6 +104,10 @@ local function removeAll()
     props = {}
 end
 
+-- The name on the map of a branch with an owner.
+local function named(label, owner)
+    return Config.BlipOwner and owner and Config.BlipOwner:format(label, (owner:gsub('~', ''))) or label
+end
 local function addBlips()
     for _, l in ipairs(locations) do
         if l.blip then
@@ -110,7 +117,7 @@ local function addBlips()
             SetBlipScale(b, l.type == 'atm' and Config.Blip.scale * 0.7 or Config.Blip.scale)
             SetBlipAsShortRange(b, true)
             BeginTextCommandSetBlipName('STRING')
-            AddTextComponentSubstringPlayerName(L(l.type == 'atm' and 'atm' or 'blip_bank'))
+            AddTextComponentSubstringPlayerName(l.type == 'atm' and L('atm') or named(L('blip_bank'), l.owner))
             EndTextCommandSetBlipName(b)
             blips[#blips + 1] = b
         end
@@ -146,6 +153,11 @@ end
 RegisterNetEvent('rsg-banking:client:locations', function(list)
     locations = type(list) == 'table' and list or {}
     rebuild()
+end)
+RegisterNetEvent('rsg-banking:client:owner', function(key, owner)
+    for _, l in ipairs(locations) do if l.key == key then l.owner = owner end end
+    removeBlips()
+    addBlips()
 end)
 AddEventHandler('onClientResourceStart', function(res) if res == 'rsg-target' then rebuild() end end)
 

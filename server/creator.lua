@@ -25,7 +25,7 @@ local function list()
     local out = {}
     for _, l in pairs(Bank.locations) do
         out[#out + 1] = { key = l.key, type = l.type, label = l.label, x = l.coords.x, y = l.coords.y, z = l.coords.z, heading = l.heading, blip = l.blip, prop = l.prop,
-            ownable = l.ownable, price = l.price, fixed = l.fixed }
+            ownable = l.ownable, owner = Bank.ownerName(l.key), price = l.price, fixed = l.fixed }
     end
     table.sort(out, function(a, b) return a.label < b.label end)
     return out

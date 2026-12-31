@@ -20,6 +20,7 @@ Config.ChartDays = 7 -- days in the money in / money out chart
 -- Bank branches. id must stay the same once a server is live (ownership and loans point at it). ownable = players may buy it.
 -- Admins can add more branches and ATMs in game with /bankcreator; those are stored in the database.
 Config.Blip = { sprite = 108, colour = 2, scale = 0.8 }
+Config.BlipOwner = '%s (%s)' -- name on the map once it has an owner: the word Bank, then the owner. false leaves the owner out
 Config.Banks = {
     { id = 'legion',   name = 'Fleeca Legion Square',  coords = vector3(149.9, -1040.5, 29.37),    blip = true, ownable = true },
     { id = 'hawick',   name = 'Fleeca Hawick',         coords = vector3(314.2, -278.6, 54.17),     blip = true, ownable = true },
