@@ -124,6 +124,9 @@ local function addBlips()
     end
 end
 
+-- A cash machine that rsg-atmrobbery pulled out: it lies on the road and has no collision.
+local function loose(ent) return GetEntityCollisionDisabled(ent) end
+
 local function addZones()
     if not useTarget() then return end
     for _, l in ipairs(locations) do
@@ -138,6 +141,7 @@ local function addZones()
     end
     if Config.Atm.Enabled then
         exports['rsg-target']:addModel(Config.Atm.Models, { { name = 'bank_atm', label = L('target_atm'), icon = 'fa-solid fa-credit-card', distance = Config.InteractDistance,
+            canInteract = function(ent) return not ent or not loose(ent) end,
             onSelect = function(d)
                 if d.entity and DoesEntityExist(d.entity) then CreateThread(function() open('atm', nil, GetEntityCoords(d.entity)) end) end
             end } })
@@ -239,7 +243,7 @@ CreateThread(function()
                         nextScan, atmPos = GetGameTimer() + 700, nil
                         for _, model in ipairs(atmModels) do
                             local obj = GetClosestObjectOfType(pos.x, pos.y, pos.z, Config.InteractDistance, model, false, false, false)
-                            if obj ~= 0 then atmPos = GetEntityCoords(obj) break end
+                            if obj ~= 0 and not loose(obj) then atmPos = GetEntityCoords(obj) break end
                         end
                     end
                     if atmPos then

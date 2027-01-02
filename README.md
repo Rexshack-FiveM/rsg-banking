@@ -57,5 +57,11 @@ Money from a loan, the savings, the vault or a refund goes to the character by c
 ## 2.2.0: the owner on the map
 The icon on the map shows who owns the business: Bank (Mia Jones). It changes for everybody online as soon as it is bought, sold or taken back. A branch without an owner keeps the name "Bank". `Config.BlipOwner` sets how it is written; `false` leaves the owner out.
 
+## 2.2.1: ATM robberies
+A cash machine that was pulled out with a tow truck (rsg-atmrobbery) cannot be used.
+
+## 2.2.2: bounty hunting job
+`Config.Company.BossGrade` is also `false` for `bountyhunter`, because its highest rank can be reached by promotion.
+
 ## License
 Copyright (C) 2026 RexShack. Released under the [GNU General Public License v3.0](LICENSE) (GPLv3).

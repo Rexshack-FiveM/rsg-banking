@@ -88,3 +88,9 @@ Money on its way to the savings always comes back when it could not be saved, al
 
 ## 2.1.5: fixes
 Money from a loan, the savings, the vault or a refund goes to the character by citizen ID, so it still arrives when the player leaves the server in that moment. Needs rsg-core 2.24.0.
+
+## 2.2.1: ATM robberies
+A cash machine that was pulled out with a tow truck (rsg-atmrobbery) cannot be used.
+
+## 2.2.2: bounty hunting job
+`Config.Company.BossGrade` is also `false` for `bountyhunter`, because its highest rank can be reached by promotion.
